@@ -552,7 +552,11 @@ html[dir="ltr"] .pprice{justify-content:flex-start}
 .rnav button:hover{background:var(--accent);color:var(--onaccent)}
 html[dir="rtl"] .rnav svg{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.rc{transition:none}}
-.clist{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.clist{list-style:none;margin:0;padding-inline:0}
+.clm{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.clm li{flex:none;width:300px;margin:0 8px;direction:rtl}
+html[dir="ltr"] .clm li{direction:ltr}
+.clm .cl{height:100%}
 .cl{width:100%;text-decoration:none;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:24px;border:1px solid var(--edge);background:var(--glass);color:var(--text);font:inherit;text-align:start;cursor:pointer;transition:border-color .25s}
 .cl:hover{border-color:#fff}
 .cl img{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover}
@@ -630,7 +634,7 @@ html[dir="rtl"] .rnav svg{transform:scaleX(-1)}
 
 <section id="clients">
   <h2 data-en="Clients I've worked with">عملاء عملت معهم</h2>
-  <ul class="clist"><li><button type="button" class="cl" data-work="4"><img src="clients/kushk.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Kushk">كشك</b><span data-en="Story motion and UI ad">إعلان موشن قصصي وواجهات</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="5"><img src="clients/masarak.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Masarak Barq">مسارك برق</b><span data-en="Motion graphics ad">إعلان موشن جرافيك</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="6"><img src="clients/faisal.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Faisal Al Balushi">فيصل البلوشي</b><span data-en="Editing and animated text">مونتاج ونصوص متحركة</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><a class="cl" href="https://www.instagram.com/the.1.core/" target="_blank" rel="noopener"><img src="clients/onecore.jpg" alt="" width="72" height="72" loading="lazy"><span><b>The One Core</b><span data-en="Marketing and production agency · Morocco">وكالة تسويق وإنتاج · المغرب</span><small data-en="See the account">شاهد الحساب</small></span></a></li><li><a class="cl" href="https://www.instagram.com/theoneprint.ma/" target="_blank" rel="noopener"><img src="clients/oneprint.jpg" alt="" width="72" height="72" loading="lazy"><span><b>The One Print</b><span data-en="Large-format printing · Morocco">طباعة كبيرة الحجم · المغرب</span><small data-en="See the account">شاهد الحساب</small></span></a></li></ul>
+  <div class="marq clm"><ul class="track clist" style="--t:32s"><li><button type="button" class="cl" data-work="2"><img src="clients/athar.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Athar">أثر</b><span data-en="Editing and account management">مونتاج وإدارة الحساب</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="4"><img src="clients/kushk.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Kushk">كشك</b><span data-en="Story motion and UI ad">إعلان موشن قصصي وواجهات</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="5"><img src="clients/masarak.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Masarak Barq">مسارك برق</b><span data-en="Motion graphics ad">إعلان موشن جرافيك</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="6"><img src="clients/faisal.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Faisal Al Balushi">فيصل البلوشي</b><span data-en="Editing and animated text">مونتاج ونصوص متحركة</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><a class="cl" href="https://www.instagram.com/the.1.core/" target="_blank" rel="noopener"><img src="clients/onecore.jpg" alt="" width="72" height="72" loading="lazy"><span><b>The One Core</b><span data-en="Marketing and production agency · Morocco">وكالة تسويق وإنتاج · المغرب</span><small data-en="See the account">شاهد الحساب</small></span></a></li><li><a class="cl" href="https://www.instagram.com/theoneprint.ma/" target="_blank" rel="noopener"><img src="clients/oneprint.jpg" alt="" width="72" height="72" loading="lazy"><span><b>The One Print</b><span data-en="Large-format printing · Morocco">طباعة كبيرة الحجم · المغرب</span><small data-en="See the account">شاهد الحساب</small></span></a></li></ul></div>
 </section>
 
 <section id="reviews" hidden>
@@ -1285,7 +1289,7 @@ var SITE={email:'anass.3edt@gmail.com',ai:'https://anass-ai.anas-31-hassani.work
     bx.style.maxWidth=c.classList.contains('long')?'900px':'420px';
     document.getElementById('lbtt').textContent=c.querySelector('b').textContent;
     v.poster=s.poster||'';
-    v.muted=false;v.volume=1;v.src=s.currentSrc||s.src;
+    v.muted=false;v.volume=1;v.src=s.currentSrc||s.src||VID[+s.getAttribute('data-v')];
     lb.hidden=false;
     v.play().catch(function(){});
     document.getElementById('lbx').focus();
@@ -1370,6 +1374,7 @@ var SITE={email:'anass.3edt@gmail.com',ai:'https://anass-ai.anas-31-hassani.work
   addEventListener('scroll',read,{passive:true});read();
 })();
 
+document.querySelectorAll('.clm li[aria-hidden] .cl').forEach(function(b){b.tabIndex=-1});
 document.querySelectorAll('.cl[data-work]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('.track .card:not([aria-hidden])')[+b.getAttribute('data-work')].click();
 })});
