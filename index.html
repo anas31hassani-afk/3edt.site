@@ -638,7 +638,7 @@ html[dir="ltr"] .clm li{direction:ltr}
 </section>
 
 <section id="reviews" hidden>
-  <h2 data-en="What clients say">آراء العملاء</h2>
+  <h2 data-en="What I did for clients">ماذا أنجزت لعملائي</h2>
   <div class="rstage" id="rstage"></div>
   <div class="rnav"><button type="button" id="rprev" aria-label="الرأي السابق" data-en-label="Previous review"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="rnext" aria-label="الرأي التالي" data-en-label="Next review"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
 </section>
@@ -1378,10 +1378,17 @@ document.querySelectorAll('.clm li[aria-hidden] .cl').forEach(function(b){b.tabI
 document.querySelectorAll('.cl[data-work]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('.track .card:not([aria-hidden])')[+b.getAttribute('data-work')].click();
 })});
-/* ===== Client reviews: add real reviews here and the section appears by itself =====
-   {name:'الاسم',nameEn:'Name',role:'الصفة',roleEn:'Role',ar:'الرأي بالعربية',en:'The review in English',img:'videos/client.jpg'}
+/* ===== Client cards: these describe the work, they are not client quotes =====
+   Once a client approves a review, replace ar/en with their words and add quote:true to show it in quote marks.
    img is optional: without it the first letter of the name is shown. */
-var REVIEWS=[];
+var REVIEWS=[
+  {name:"أثر",nameEn:"Athar",role:"حساب إنستغرام",roleEn:"Instagram account",ar:"أنشأت الحساب لعميلي وأتولى مونتاجه وإدارته. تجاوزت أعلى ثلاثة ريلز فيه معاً مليوني مشاهدة.",en:"I set up this account for my client and handle its editing and management. Its top three reels passed 2 million views together.",img:'clients/athar.jpg'},
+  {name:"كشك",nameEn:"Kushk",role:"منصة تجارة إلكترونية · عُمان",roleEn:"E-commerce platform · Oman",ar:"إعلان موشن قصصي بواجهات متحركة يقدّم المساعد الذكي في منصة كشك.",en:"A story-driven motion ad with animated interfaces that presents the Kushk smart assistant.",img:'clients/kushk.jpg'},
+  {name:"مسارك برق",nameEn:"Masarak Barq",role:"تطبيق توصيل",roleEn:"Delivery app",ar:"إعلان موشن جرافيك يقدّم خدمات التطبيق بأسلوب سريع وواضح.",en:"A motion graphics ad that presents the app and its services in a fast, clear style.",img:'clients/masarak.jpg'},
+  {name:"فيصل البلوشي",nameEn:"Faisal Al Balushi",role:"صانع محتوى",roleEn:"Content creator",ar:"مونتاج ريل توعوي بنصوص عربية متحركة ومشاهد موشن تخدم الفكرة.",en:"An awareness reel edited with animated Arabic text and motion scenes that serve the idea.",img:'clients/faisal.jpg'},
+  {name:"The One Core",nameEn:"The One Core",role:"وكالة تسويق وإنتاج · المغرب",roleEn:"Marketing and production agency · Morocco",ar:"عملت مع الوكالة على محتوى الفيديو.",en:"I worked with the agency on its video content.",img:'clients/onecore.jpg'},
+  {name:"The One Print",nameEn:"The One Print",role:"طباعة كبيرة الحجم · المغرب",roleEn:"Large-format printing · Morocco",ar:"عملت مع الشركة على محتوى الفيديو.",en:"I worked with the company on its video content.",img:'clients/oneprint.jpg'}
+];
 (function(){
   var sec=document.getElementById('reviews'),stage=document.getElementById('rstage');
   if(!sec||!REVIEWS.length)return;
@@ -1396,7 +1403,7 @@ var REVIEWS=[];
     if(r.img){var im=document.createElement('img');im.src=r.img;im.alt=nm;im.loading='lazy';w.appendChild(im)}
     else{var i=document.createElement('span');i.className='ri';i.textContent=nm.charAt(0);w.appendChild(i)}
     c.querySelector('b').textContent=nm;c.querySelector('small').textContent=ro||'';
-    c.querySelector('p').textContent='«'+(en?r.en||r.ar:r.ar||r.en)+'»';
+    var tx=en?r.en||r.ar:r.ar||r.en;c.querySelector('p').textContent=r.quote?'«'+tx+'»':tx;
   }
   REVIEWS.forEach(function(r,i){
     var c=document.createElement('article');c.className='rc';fill(c,r);
