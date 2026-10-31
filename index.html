@@ -542,7 +542,8 @@ html[dir="ltr"] .pprice{justify-content:flex-start}
 .rc{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);padding:30px 28px;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--edge);color:var(--text);cursor:pointer;clip-path:polygon(44px 0,calc(100% - 44px) 0,100% 44px,100% 100%,calc(100% - 44px) 100%,44px 100%,0 100%,0 0);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s,color .4s,opacity .4s}
 .rc.on{background:var(--accent);color:var(--onaccent);z-index:2}
 .rc .rh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.rc img,.rc .ri{width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover}
+.rc .rw{display:flex;flex:none}
+.rc img,.rc .ri{width:48px;height:48px;flex:none;border-radius:50%;object-fit:cover}
 .rc .ri{display:grid;place-items:center;background:color-mix(in srgb,var(--g) 30%,transparent);font-weight:700;font-size:20px}
 .rc b{display:block;font-weight:600;font-size:15px;line-height:1.5}
 .rc small{display:block;opacity:.72;font-size:13px;line-height:1.5}
