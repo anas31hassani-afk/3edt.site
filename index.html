@@ -552,6 +552,13 @@ html[dir="ltr"] .pprice{justify-content:flex-start}
 .rnav button:hover{background:var(--accent);color:var(--onaccent)}
 html[dir="rtl"] .rnav svg{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.rc{transition:none}}
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.cl{width:100%;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:24px;border:1px solid var(--edge);background:var(--glass);color:var(--text);font:inherit;text-align:start;cursor:pointer;transition:border-color .25s}
+.cl:hover{border-color:#fff}
+.cl img{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover}
+.cl b{display:block;font-weight:600;font-size:18px;line-height:1.5}
+.cl span span{display:block;color:var(--mute);font-size:14px;line-height:1.6}
+.cl small{display:block;color:var(--g);font-size:13px;font-weight:600}
 </style>
 </head>
 <body>
@@ -619,6 +626,11 @@ html[dir="rtl"] .rnav svg{transform:scaleX(-1)}
   <p class="lead" data-en="Athar is a client's Instagram account that Anass edits and manages. Its three most-watched reels passed 2 million views together.">«أثر» حساب عميل على إنستغرام يتولى أنس مونتاجه وإدارته. أعلى ثلاثة ريلز فيه تجاوزت معاً مليونَي مشاهدة.</p>
   <ul class="stats"><li><b><span class="cnt" data-n="851">851</span> <span data-en="K">ألف</span></b><span data-en="views · reel on Athar">مشاهدة · ريل على حساب أثر</span></li><li><b><span class="cnt" data-n="828">828</span> <span data-en="K">ألف</span></b><span data-en="views · reel on Athar">مشاهدة · ريل على حساب أثر</span></li><li><b><span class="cnt" data-n="327">327</span> <span data-en="K">ألف</span></b><span data-en="views · reel on Athar">مشاهدة · ريل على حساب أثر</span></li></ul>
   <p class="note ctr"><a href="https://www.instagram.com/athare_official/" target="_blank" rel="noopener" data-en="See the Athar account on Instagram">شاهد حساب أثر على إنستغرام</a></p>
+</section>
+
+<section id="clients">
+  <h2 data-en="Clients I've worked with">عملاء عملت معهم</h2>
+  <ul class="clist"><li><button type="button" class="cl" data-work="4"><img src="clients/kushk.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Kushk">كشك</b><span data-en="Story motion and UI ad">إعلان موشن قصصي وواجهات</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="5"><img src="clients/masarak.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Masarak Barq">مسارك برق</b><span data-en="Motion graphics ad">إعلان موشن جرافيك</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="6"><img src="clients/faisal.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Faisal Al Balushi">فيصل البلوشي</b><span data-en="Editing and animated text">مونتاج ونصوص متحركة</span><small data-en="Watch the work">شاهد العمل</small></span></button></li></ul>
 </section>
 
 <section id="reviews" hidden>
@@ -1262,7 +1274,7 @@ var SITE={email:'anass.3edt@gmail.com',ai:'https://anass-ai.anas-31-hassani.work
 
 (function(){
   var lb=document.getElementById('lb'),v=document.getElementById('lbv'),bx=document.getElementById('lbbox'),last=null;
-  function close(){lb.hidden=true;v.pause();v.removeAttribute('src');v.load();if(last)last.focus()}
+  function close(){lb.hidden=true;v.pause();v.removeAttribute('src');v.load();if(last)last.focus({preventScroll:true})}
   document.addEventListener('click',function(e){
     var c=e.target.closest('.track .card,.hreel');
     if(!c)return;
@@ -1358,6 +1370,9 @@ var SITE={email:'anass.3edt@gmail.com',ai:'https://anass-ai.anas-31-hassani.work
   addEventListener('scroll',read,{passive:true});read();
 })();
 
+document.querySelectorAll('.cl').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.track .card:not([aria-hidden])')[+b.getAttribute('data-work')].click();
+})});
 /* ===== Client reviews: add real reviews here and the section appears by itself =====
    {name:'الاسم',nameEn:'Name',role:'الصفة',roleEn:'Role',ar:'الرأي بالعربية',en:'The review in English',img:'videos/client.jpg'}
    img is optional: without it the first letter of the name is shown. */
