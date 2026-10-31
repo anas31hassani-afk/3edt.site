@@ -553,7 +553,7 @@ html[dir="ltr"] .pprice{justify-content:flex-start}
 html[dir="rtl"] .rnav svg{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.rc{transition:none}}
 .clist{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
-.cl{width:100%;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:24px;border:1px solid var(--edge);background:var(--glass);color:var(--text);font:inherit;text-align:start;cursor:pointer;transition:border-color .25s}
+.cl{width:100%;text-decoration:none;display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:24px;border:1px solid var(--edge);background:var(--glass);color:var(--text);font:inherit;text-align:start;cursor:pointer;transition:border-color .25s}
 .cl:hover{border-color:#fff}
 .cl img{width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover}
 .cl b{display:block;font-weight:600;font-size:18px;line-height:1.5}
@@ -630,7 +630,7 @@ html[dir="rtl"] .rnav svg{transform:scaleX(-1)}
 
 <section id="clients">
   <h2 data-en="Clients I've worked with">عملاء عملت معهم</h2>
-  <ul class="clist"><li><button type="button" class="cl" data-work="4"><img src="clients/kushk.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Kushk">كشك</b><span data-en="Story motion and UI ad">إعلان موشن قصصي وواجهات</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="5"><img src="clients/masarak.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Masarak Barq">مسارك برق</b><span data-en="Motion graphics ad">إعلان موشن جرافيك</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="6"><img src="clients/faisal.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Faisal Al Balushi">فيصل البلوشي</b><span data-en="Editing and animated text">مونتاج ونصوص متحركة</span><small data-en="Watch the work">شاهد العمل</small></span></button></li></ul>
+  <ul class="clist"><li><button type="button" class="cl" data-work="4"><img src="clients/kushk.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Kushk">كشك</b><span data-en="Story motion and UI ad">إعلان موشن قصصي وواجهات</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="5"><img src="clients/masarak.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Masarak Barq">مسارك برق</b><span data-en="Motion graphics ad">إعلان موشن جرافيك</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><button type="button" class="cl" data-work="6"><img src="clients/faisal.jpg" alt="" width="72" height="72" loading="lazy"><span><b data-en="Faisal Al Balushi">فيصل البلوشي</b><span data-en="Editing and animated text">مونتاج ونصوص متحركة</span><small data-en="Watch the work">شاهد العمل</small></span></button></li><li><a class="cl" href="https://www.instagram.com/the.1.core/" target="_blank" rel="noopener"><img src="clients/onecore.jpg" alt="" width="72" height="72" loading="lazy"><span><b>The One Core</b><span data-en="Marketing and production agency · Morocco">وكالة تسويق وإنتاج · المغرب</span><small data-en="See the account">شاهد الحساب</small></span></a></li><li><a class="cl" href="https://www.instagram.com/theoneprint.ma/" target="_blank" rel="noopener"><img src="clients/oneprint.jpg" alt="" width="72" height="72" loading="lazy"><span><b>The One Print</b><span data-en="Large-format printing · Morocco">طباعة كبيرة الحجم · المغرب</span><small data-en="See the account">شاهد الحساب</small></span></a></li></ul>
 </section>
 
 <section id="reviews" hidden>
@@ -1370,7 +1370,7 @@ var SITE={email:'anass.3edt@gmail.com',ai:'https://anass-ai.anas-31-hassani.work
   addEventListener('scroll',read,{passive:true});read();
 })();
 
-document.querySelectorAll('.cl').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.cl[data-work]').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('.track .card:not([aria-hidden])')[+b.getAttribute('data-work')].click();
 })});
 /* ===== Client reviews: add real reviews here and the section appears by itself =====
