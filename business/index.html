@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مواقع وتطبيقات وردّ آلي على واتساب للمحلات | أنس</title>
+<meta name="description" content="موقع لمحلك، تطبيق هاتف، ردّ آلي على واتساب، وريلز كل شهر. خدمة واحدة، شخص واحد تتعامل معه.">
+<meta property="og:title" content="محلك على الإنترنت، يشتغل حتى وأنت مسكّر">
+<meta property="og:description" content="مواقع، تطبيقات، ردّ آلي على واتساب، وريلز شهرية للمحلات.">
+<meta property="og:image" content="https://3edt.site/og.png">
+<meta name="theme-color" content="#080d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  لتعديل الأسعار: ابحث عن كلمة "درهم" في هذا الملف وغيّر الرقم الذي قبلها.
+  رقم واتساب موجود في المتغير WA في آخر الملف.
+-->
+<style>
+:root{
+  --bg:#080d14;--s1:#0f1620;--s2:#161f2c;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);
+  --text:#f5f7fa;--mute:#9aa7b5;--accent:#2dd9c3;--onaccent:#04201c;
+  --wa:#1f2c34;--wa-in:#202c33;--wa-out:#005c4b;--wa-bg:#0b141a;
+  --out:cubic-bezier(.23,1,.32,1);--r:22px;--font:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.8;overflow-x:clip}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{margin:0;font-weight:700}
+h2{font-size:clamp(28px,4.4vw,44px);line-height:1.3;margin-bottom:14px;text-wrap:balance}
+.sec{padding:clamp(64px,10vw,120px) 0;border-top:1px solid var(--line)}
+.sec-lead{color:var(--mute);max-width:36em;margin:0 0 clamp(32px,5vw,52px);font-size:clamp(16px,2vw,18px)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(8,13,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-weight:700;text-decoration:none;font-size:18px}
+.brand small{color:var(--mute);font-weight:500;font-size:14px;margin-inline-start:8px}
+.top nav{display:flex;gap:22px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--mute)}
+.top nav a:hover{color:var(--text)}
+@media (max-width:760px){.top nav{display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--out),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--accent);color:var(--onaccent)}
+.btn.main:hover{background:#4fe6d2}
+.btn.ghost{border-color:var(--line2);color:var(--text);background:transparent}
+.btn.ghost:hover{background:var(--s2)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(56px,8vw,100px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,6vw,80px);align-items:center}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.hero p{color:var(--mute);font-size:clamp(17px,2.2vw,20px);max-width:30em;margin:20px 0 30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero ul{list-style:none;padding:0;margin:34px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute);font-size:15px}
+.hero ul li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-inline-end:9px;vertical-align:middle}
+
+/* phone + whatsapp chat (the one moving thing on the page) */
+.phone{justify-self:center;width:min(340px,100%);border-radius:44px;padding:12px;background:#1b222c;border:1px solid var(--line2);box-shadow:0 40px 80px -30px rgba(45,217,195,.25)}
+.screen{border-radius:34px;overflow:hidden;background:var(--wa-bg);height:600px;display:flex;flex-direction:column}
+.wa-head{background:var(--wa);display:flex;align-items:center;gap:12px;padding:16px 16px 12px}
+.wa-av{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font-weight:700}
+.wa-head b{display:block;font-size:15px;line-height:1.3}
+.wa-head span{font-size:12px;color:#8696a0}
+.chat{flex:1;overflow-y:auto;scrollbar-width:none;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:18px 18px}
+.chat>:first-child{margin-top:auto}
+.chat::-webkit-scrollbar{display:none}
+.msg{flex:none;max-width:84%;padding:8px 12px 18px;border-radius:12px;font-size:14.5px;line-height:1.6;position:relative;opacity:0;transform:translateY(8px);transition:opacity .35s var(--out),transform .35s var(--out)}
+.msg.show{opacity:1;transform:none}
+.msg.in{align-self:flex-start;background:var(--wa-in);border-start-start-radius:3px}
+.msg.out{align-self:flex-end;background:var(--wa-out);border-start-end-radius:3px}
+.msg time{position:absolute;bottom:3px;inset-inline-end:10px;font-size:10.5px;color:rgba(255,255,255,.55)}
+.msg .opts{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.msg .opts span{display:block;text-align:center;border-top:1px solid rgba(255,255,255,.08);padding-top:6px;color:#53bdeb;font-size:14px}
+.typing{align-self:flex-start;background:var(--wa-in);border-radius:12px;padding:10px 14px;display:none;gap:4px}
+.typing.show{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.5}}
+.wa-foot{display:flex;align-items:center;gap:8px;padding:10px 12px 18px;background:var(--wa-bg)}
+.wa-foot div{flex:1;background:var(--wa);border-radius:999px;padding:9px 16px;color:#8696a0;font-size:14px}
+.replay{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.phone-cap{text-align:center;color:var(--mute);font-size:14px;margin-top:6px}
+
+/* services: rows, not cards */
+.svc{display:grid;grid-template-columns:220px 1fr auto;gap:12px 40px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
+.svc:first-of-type{border-top:1px solid var(--line)}
+.svc h3{font-size:22px;line-height:1.4}
+.svc p{margin:0;color:var(--mute);max-width:36em}
+.svc ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.svc ul li{font-size:14px;border:1px solid var(--line2);border-radius:999px;padding:3px 12px;color:var(--text)}
+.svc .from{text-align:end;white-space:nowrap}
+.svc .from small{display:block;color:var(--mute);font-size:13px}
+.svc .from b{font-size:24px}
+.svc .from span{display:block;color:var(--mute);font-size:13px}
+@media (max-width:760px){.svc{grid-template-columns:1fr}.svc .from{text-align:start}}
+
+/* demos */
+.demos{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:760px){.demos{grid-template-columns:1fr}}
+.demo{display:block;text-decoration:none;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--s1);transition:border-color .2s}
+.demo:hover{border-color:var(--accent)}
+.demo .shot{height:220px;position:relative;overflow:hidden}
+.demo .body{padding:20px 22px 24px}
+.demo h3{font-size:20px}
+.demo p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.demo .go{display:inline-block;margin-top:14px;color:var(--accent);font-weight:600;font-size:15px}
+.shot-markaz{background:#f7f8fb}
+.shot-markaz .bar{position:absolute;top:22px;inset-inline:22px;height:12px;border-radius:6px;background:#1d3b8f;width:40%}
+.shot-markaz .t1{position:absolute;top:58px;inset-inline-start:22px;width:70%;height:22px;border-radius:6px;background:#0f1d40}
+.shot-markaz .t2{position:absolute;top:92px;inset-inline-start:22px;width:52%;height:22px;border-radius:6px;background:#0f1d40}
+.shot-markaz .hl{position:absolute;top:96px;inset-inline-start:22px;width:30%;height:16px;background:#ffd84d;mix-blend-mode:multiply}
+.shot-markaz .row{position:absolute;bottom:22px;inset-inline:22px;display:flex;gap:10px}
+.shot-markaz .row i{flex:1;height:56px;border-radius:10px;background:#e3e8f4}
+.shot-food{background:#0f3d2e}
+.shot-food .ph{position:absolute;top:18px;bottom:-40px;inset-inline-start:50%;transform:translateX(50%);width:150px;border-radius:24px 24px 0 0;background:#fbf6ea;padding:14px}
+.shot-food .ph i{display:block;height:34px;border-radius:8px;background:#f0e3c4;margin-bottom:8px}
+.shot-food .ph i:first-child{background:#e2a33b;height:16px;width:60%}
+.shot-food .ph b{position:absolute;bottom:56px;inset-inline:14px;height:30px;border-radius:999px;background:#0f3d2e}
+
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+@media (max-width:900px){.pk{grid-template-columns:1fr}}
+.p{border:1px solid var(--line2);border-radius:var(--r);padding:28px 26px;display:flex;flex-direction:column;background:var(--s1)}
+.p.best{border-color:var(--accent);background:linear-gradient(var(--s1),var(--s1)) padding-box}
+.p .tag{align-self:flex-start;background:var(--accent);color:var(--onaccent);font-size:13px;font-weight:600;border-radius:999px;padding:2px 12px;margin-bottom:12px}
+.p h3{font-size:22px}
+.p .who{color:var(--mute);font-size:15px;margin:4px 0 18px}
+.p .price{display:flex;flex-direction:column;gap:2px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.p .price b{font-size:30px;line-height:1.3}
+.p .price span{color:var(--mute);font-size:14px}
+.p ul{list-style:none;padding:0;margin:18px 0 24px;flex:1}
+.p li{padding:5px 0;padding-inline-start:26px;position:relative;font-size:15.5px}
+.p li::before{content:"";position:absolute;inset-inline-start:0;top:13px;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.p .btn{justify-content:center}
+.fine{color:var(--mute);font-size:14px;margin-top:22px}
+
+/* steps — a real sequence, so it is numbered */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-weight:700;margin-bottom:14px}
+.steps h3{font-size:18px}
+.steps p{margin:6px 0 0;color:var(--mute);font-size:15px}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--mute);max-width:46em}
+
+/* final cta */
+.end{text-align:center}
+.end h2{margin-bottom:12px}
+.end p{color:var(--mute);margin:0 auto 28px;max-width:30em}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+
+.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.msg{transition:none}.typing i{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">أنس<small>للمحلات والشركات</small></a>
+    <nav aria-label="أقسام الصفحة">
+      <a href="#services">الخدمات</a><a href="#demos">نماذج</a><a href="#packages">الباقات</a><a href="#faq">أسئلة</a>
+    </nav>
+    <a class="btn main js-wa" href="#" data-msg="السلام عليكم، شفت صفحة الخدمات للمحلات وبغيت نعرف أكثر.">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+      واتساب
+    </a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>محلّك على الإنترنت، يشتغل حتى وأنت مسكّر.</h1>
+      <p>موقع يلقاه الزبون في Google، تطبيق على هاتفه، ردّ آلي على واتساب يجاوب ويسجّل الطلبات، وريلز جديدة كل شهر. شخص واحد تتعامل معه في كل شيء.</p>
+      <div class="ctas">
+        <a class="btn main js-wa" href="#" data-msg="السلام عليكم، بغيت نشوف شنو يناسب المحل ديالي.">احجز مكالمة 15 دقيقة</a>
+        <a class="btn ghost" href="#demos">شوف النماذج</a>
+      </div>
+      <ul>
+        <li>نموذج أول خلال 48 ساعة</li>
+        <li>الموقع والدومين باسم محلك</li>
+        <li>بلا عقود طويلة</li>
+      </ul>
+    </div>
+    <div>
+      <div class="phone" aria-label="مثال لمحادثة واتساب يرد فيها البوت على زبون">
+        <div class="screen">
+          <div class="wa-head"><div class="wa-av">د</div><div><b>دار الطاجين</b><span>حساب أعمال · يرد مباشرة</span></div></div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+          <div class="wa-foot"><div>اكتب رسالة</div></div>
+        </div>
+      </div>
+      <p class="phone-cap">هكذا يرد البوت على زبائنك في الثالثة صباحاً.</p>
+      <button class="replay" id="replay" type="button">أعد المحادثة</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <h2>أربع خدمات، خذ اللي يحتاجه محلك</h2>
+    <p class="sec-lead">كل خدمة تشتغل وحدها، ومع بعض تصير أقوى. الأسعار تقريبية، والسعر النهائي بعد ما نفهم المحل.</p>
+
+    <div class="svc">
+      <h3>موقع للمحل</h3>
+      <div>
+        <p>صفحة سريعة على الهاتف فيها خدماتك وأسعارك وصورك، زر واتساب، ومكانك على الخريطة. تظهر للي يبحث عنك في Google.</p>
+        <ul><li>دومين باسم المحل</li><li>عربي وفرنسي</li><li>جاهز للهاتف</li><li>نموذج حجز أو طلب</li></ul>
+      </div>
+      <div class="from"><small>يبدأ من</small><b>1,900 درهم</b><span>+ 150 درهم شهرياً للاستضافة والتعديلات</span></div>
+    </div>
+
+    <div class="svc">
+      <h3>تطبيق هاتف</h3>
+      <div>
+        <p>تطبيق يحمّله الزبون على هاتفه: يطلب، يحجز، ويتوصل بعروضك. نبدأ بتطبيق ويب يتثبت من المتصفح، ونطوّره لتطبيق في Google Play وApp Store إذا احتجت.</p>
+        <ul><li>طلبات وسلة</li><li>حجز مواعيد</li><li>إشعارات العروض</li><li>Android وiPhone</li></ul>
+      </div>
+      <div class="from"><small>يبدأ من</small><b>6,500 درهم</b><span>رسوم المتاجر على حساب المحل</span></div>
+    </div>
+
+    <div class="svc">
+      <h3>ردّ آلي على واتساب</h3>
+      <div>
+        <p>يجاوب على الأسئلة المتكررة، يعرض القائمة والأسعار، يسجّل الطلبات والحجوزات، ويرسل تذكير للزبون قبل موعده. وإذا السؤال صعب، يحوّله ليك.</p>
+        <ul><li>يرد 24 ساعة</li><li>طلبات وحجوزات</li><li>تذكير بالمواعيد</li><li>بالدارجة والفرنسية</li></ul>
+      </div>
+      <div class="from"><small>يبدأ من</small><b>1,500 درهم</b><span>+ 250 درهم شهرياً</span></div>
+    </div>
+
+    <div class="svc">
+      <h3>ريلز كل شهر</h3>
+      <div>
+        <p>تصوّر بهاتفك أو نعطيك أفكار التصوير، وأنا نمونتج ريلز جاهزة للنشر في إنستغرام وتيك توك، بنصوص متحركة وموسيقى وأسلوب ثابت لمحلك.</p>
+        <ul><li>أفكار ونصوص</li><li>مونتاج احترافي</li><li>غلاف لكل ريل</li><li>جدول نشر</li></ul>
+      </div>
+      <div class="from"><small>8 ريلز</small><b>1,800 درهم</b><span>شهرياً</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="demos">
+  <div class="wrap">
+    <h2>نماذج تقدر تفتحها الآن</h2>
+    <p class="sec-lead">افتحها من هاتفك. هكذا يشوف الزبون موقع محلك.</p>
+    <div class="demos">
+      <a class="demo" href="/demo/markaz/">
+        <div class="shot shot-markaz" aria-hidden="true"><i class="bar"></i><i class="t1"></i><i class="hl"></i><i class="t2"></i><div class="row"><i></i><i></i><i></i></div></div>
+        <div class="body"><h3>مركز دعم دراسي</h3><p>المواد والمستويات، جدول الحصص، الأسعار، وتسجيل التلميذ يوصل مباشرة على واتساب.</p><span class="go">افتح النموذج</span></div>
+      </a>
+      <a class="demo" href="/demo/restaurant/">
+        <div class="shot shot-food" aria-hidden="true"><div class="ph"><i></i><i></i><i></i><i></i><b></b></div></div>
+        <div class="body"><h3>مطعم بطلب أونلاين</h3><p>قائمة بالأسعار، سلة طلب، والطلب يوصل للمطعم على واتساب. يتثبت على الهاتف كتطبيق.</p><span class="go">افتح النموذج</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="packages">
+  <div class="wrap">
+    <h2>باقات جاهزة</h2>
+    <p class="sec-lead">مبلغ مرة وحدة في البداية، ثم اشتراك شهري. توقف متى ما بغيت، والموقع يبقى ديالك.</p>
+    <div class="pk">
+      <article class="p">
+        <h3>انطلاق</h3>
+        <p class="who">لمحل بغا يكون موجود في Google وواتساب.</p>
+        <div class="price"><b>1,900 درهم</b><span>مرة وحدة، ثم 150 درهم شهرياً</span></div>
+        <ul><li>موقع صفحة وحدة</li><li>زر واتساب ومكان المحل على الخريطة</li><li>تسجيل المحل في Google Maps</li><li>تعديلين في الشهر</li></ul>
+        <a class="btn ghost js-wa" href="#" data-msg="السلام عليكم، مهتم بباقة انطلاق.">اختر انطلاق</a>
+      </article>
+      <article class="p best">
+        <span class="tag">الأكثر طلباً</span>
+        <h3>حضور</h3>
+        <p class="who">لمحل بغا زبائن جدد كل شهر.</p>
+        <div class="price"><b>1,900 درهم شهرياً</b><span>+ 1,500 درهم مرة وحدة للموقع</span></div>
+        <ul><li>كل ما في انطلاق</li><li>8 ريلز في الشهر</li><li>أفكار تصوير ونصوص</li><li>تقرير شهري بسيط</li></ul>
+        <a class="btn main js-wa" href="#" data-msg="السلام عليكم، مهتم بباقة حضور.">اختر حضور</a>
+      </article>
+      <article class="p">
+        <h3>كامل</h3>
+        <p class="who">لمحل كيجيه بزاف ديال الرسائل والطلبات.</p>
+        <div class="price"><b>2,900 درهم شهرياً</b><span>+ 2,500 درهم مرة وحدة للإعداد</span></div>
+        <ul><li>كل ما في حضور</li><li>12 ريل بدل 8</li><li>ردّ آلي على واتساب</li><li>طلبات أو حجوزات من الموقع</li></ul>
+        <a class="btn ghost js-wa" href="#" data-msg="السلام عليكم، مهتم بالباقة الكاملة.">اختر كامل</a>
+      </article>
+    </div>
+    <p class="fine">التطبيقات تتسعّر حسب الفكرة. ثمن الدومين ورسائل واتساب التسويقية على حساب المحل، ونشرحها لك قبل ما تبدأ.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>كيف نخدمو</h2>
+    <p class="sec-lead">من أول رسالة حتى يكون المحل أونلاين، تقريباً أسبوع.</p>
+    <ol class="steps">
+      <li><h3>مكالمة قصيرة</h3><p>15 دقيقة نفهم فيها المحل والزبائن وشنو كيتسناو منك.</p></li>
+      <li><h3>نموذج خلال 48 ساعة</h3><p>تشوف الموقع بعينيك قبل ما تخلص الباقي.</p></li>
+      <li><h3>تعديلات</h3><p>الصور، الأسعار، الألوان. حتى يعجبك.</p></li>
+      <li><h3>الإطلاق والمتابعة</h3><p>نطلق الموقع ونبدأ المحتوى، ونبقى معاك كل شهر.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <h2>أسئلة كتجيني بزاف</h2>
+    <details><summary>واش الموقع كيبقى ديالي؟</summary><p>نعم. الدومين يتسجّل باسم محلك، وإذا وقفت الاشتراك نعطيك ملفات الموقع كاملة.</p></details>
+    <details><summary>شنو الفرق بين الموقع والتطبيق؟</summary><p>الموقع يفتحه الزبون من Google أو من رابط. التطبيق يتثبت على هاتفه، ويخليه يطلب أو يحجز بسرعة ويتوصل بالإشعارات. أغلب المحلات تبدأ بالموقع.</p></details>
+    <details><summary>واش الرد الآلي على واتساب فيه مصاريف من Meta؟</summary><p>الرد على الزبون اللي بدأ المحادثة مجاني. رسائل العروض والتذكير اللي كيبدأها المحل عندها ثمن صغير لكل رسالة، كيتخلص لـ Meta مباشرة. نحسبوها معاك قبل البداية.</p></details>
+    <details><summary>واش خاصني نصوّر أنا الريلز؟</summary><p>تقدر تصوّر بهاتفك وأنا نعطيك قائمة لقطات بسيطة كل شهر. وإذا بغيت تصوير احترافي، نتفقو عليه بثمن منفصل.</p></details>
+    <details><summary>كيفاش كنخلص؟</summary><p>نصف المبلغ عند البداية والنصف عند التسليم. الاشتراك الشهري يتخلص في أول كل شهر، وتقدر توقفو قبلها بأسبوع.</p></details>
+  </div>
+</section>
+
+<section class="sec end">
+  <div class="wrap">
+    <h2>نبداو بمحلك؟</h2>
+    <p>صيفط لي اسم المحل والمدينة، ونرد عليك بفكرة أولية مجاناً.</p>
+    <a class="btn main js-wa" href="#" data-msg="السلام عليكم، اسم المحل: ... المدينة: ...">صيفط على واتساب</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>أنس · مونتاج، مواقع وتطبيقات</span><a href="/">الصفحة الرئيسية</a></div>
+</footer>
+
+<a class="wa-float js-wa" href="#" data-msg="السلام عليكم" aria-label="راسلني على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
+
+<script>
+var WA='212660067400';
+document.querySelectorAll('.js-wa').forEach(function(a){
+  a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'السلام عليكم');
+  a.target='_blank';a.rel='noopener';
+});
+
+/* scripted WhatsApp conversation */
+var script=[
+  ['out','السلام عليكم، واش كاين التوصيل للحي ديالنا؟','03:02'],
+  ['in','وعليكم السلام 👋 مرحبا بك فدار الطاجين.\nالتوصيل كاين لجميع أحياء المدينة، مجاني فوق 150 درهم.\nشنو بغيتي تدير؟','03:02',['📋 شوف القائمة','🛵 دير طلب','📍 فين جينا؟']],
+  ['out','دير طلب','03:03'],
+  ['in','واخا! اختار من القائمة:\n1. طاجين الدجاج بالبرقوق – 85 درهم\n2. كسكس بالخضرة – 70 درهم\n3. بسطيلة الحوت – 95 درهم\nكتب الرقم والعدد، مثلاً: 1 × 2','03:03'],
+  ['out','1 × 2','03:03'],
+  ['in','✅ زوج طواجن الدجاج بالبرقوق = 170 درهم\nالتوصيل: مجاني\nصيفط لينا الموقع ديالك ونوصلو خلال 40 دقيقة.','03:03'],
+  ['out','📍 الموقع ديالي','03:04'],
+  ['in','تسجّل الطلب رقم 1047 🎉\nغادي يتصل بيك المطعم باش يأكد. بصحتك!','03:04']
+];
+var chat=document.getElementById('chat'),timer=[];
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bubble(m){
+  var d=document.createElement('div');d.className='msg '+m[0];
+  d.textContent=m[1];d.style.whiteSpace='pre-line';
+  if(m[3]){var o=document.createElement('div');o.className='opts';m[3].forEach(function(t){var s=document.createElement('span');s.textContent=t;o.appendChild(s)});d.appendChild(o)}
+  var t=document.createElement('time');t.textContent=m[2];d.appendChild(t);
+  return d;
+}
+function play(){
+  timer.forEach(clearTimeout);timer=[];chat.innerHTML='';
+  var ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';
+  var at=400;
+  script.forEach(function(m){
+    if(m[0]==='in'&&!reduce){
+      timer.push(setTimeout(function(){chat.appendChild(ty);ty.classList.add('show');chat.scrollTop=chat.scrollHeight},at));at+=1100;
+    }
+    timer.push(setTimeout(function(){
+      ty.classList.remove('show');if(ty.parentNode)ty.remove();
+      var b=bubble(m);chat.appendChild(b);
+      chat.scrollTop=chat.scrollHeight;
+      requestAnimationFrame(function(){b.classList.add('show');chat.scrollTop=chat.scrollHeight});
+    },at));
+    at+=reduce?0:(m[0]==='out'?1400:1800);
+  });
+}
+document.getElementById('replay').onclick=play;
+if('IntersectionObserver' in window){
+  var started=false;new IntersectionObserver(function(e){if(e[0].isIntersecting&&!started){started=true;play()}}).observe(chat);
+}else play();
+</script>
+</body>
+</html>

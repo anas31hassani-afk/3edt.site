@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مركز الأفق للدعم المدرسي | نموذج</title>
+<meta name="description" content="دروس الدعم لجميع المستويات، من الابتدائي حتى الباكالوريا.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d3b8f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1d40;--blue:#1d3b8f;--paper:#f7f8fb;--card:#fff;--line:#dfe4ef;--mute:#5a6788;--hl:#ffd84d;--r:16px;--font:"Readex Pro",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;line-height:1.35}
+h2{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+.lead{color:var(--mute);margin:0 0 30px;max-width:34em}
+section{padding:clamp(56px,9vw,96px) 0}
+
+.demo-bar{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 14px}
+.demo-bar a{color:var(--hl)}
+
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:18px}
+.logo svg{width:34px;height:34px}
+header nav{display:flex;gap:22px;font-size:15px}
+header nav a{text-decoration:none;color:var(--mute)}
+@media(max-width:720px){header nav{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:12px 22px;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#16307a}
+.btn.alt{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+
+/* hero: the highlighter is the one bold device */
+.hero{padding:clamp(48px,8vw,96px) 0;background:var(--card);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,5.6vw,58px);letter-spacing:-.01em}
+.mark{background:linear-gradient(transparent 52%,var(--hl) 52% 90%,transparent 90%);padding:0 4px}
+.hero p{color:var(--mute);font-size:clamp(17px,2vw,19px);margin:18px 0 26px;max-width:30em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.fact b{display:block;font-size:30px;color:var(--blue);line-height:1.2}
+.fact span{color:var(--mute);font-size:14px}
+
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.levels{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.levels{grid-template-columns:1fr}}
+.lv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.lv h3{font-size:19px}
+.lv p{margin:4px 0 12px;color:var(--mute);font-size:14px}
+.lv ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.lv li{font-size:13.5px;background:var(--paper);border-radius:8px;padding:2px 10px}
+
+/* schedule */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font-family:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{padding:12px 14px;text-align:start;border-bottom:1px solid var(--line)}
+th{background:var(--paper);font-weight:600;color:var(--mute);font-size:14px}
+tr:last-child td{border-bottom:0}
+td .sub{display:inline-block;font-weight:600}
+td .room{color:var(--mute);font-size:13px}
+
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.prices{grid-template-columns:1fr}}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.pr.feat{border:2px solid var(--blue)}
+.pr h3{font-size:19px}
+.pr .amt{font-size:34px;font-weight:700;color:var(--blue);margin:8px 0 2px}
+.pr .amt small{font-size:15px;color:var(--mute);font-weight:500}
+.pr ul{padding:0;margin:14px 0 0;list-style:none;font-size:15px}
+.pr li{padding:4px 0}
+.pr li::before{content:"✓ ";color:var(--blue);font-weight:700}
+
+/* teachers */
+.teachers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.teachers{grid-template-columns:1fr}}
+.tc{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff;flex:none}
+.tc b{display:block}
+.tc span{color:var(--mute);font-size:14px}
+
+/* register */
+.reg{background:var(--ink);color:#fff}
+.reg .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:860px){.reg .wrap{grid-template-columns:1fr}}
+.reg .lead{color:#b8c3e0}
+form{background:#fff;color:var(--ink);border-radius:var(--r);padding:24px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+input,select{font-family:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.err{color:#b42318;font-size:14px;min-height:1em;margin:0}
+.map{border-radius:var(--r);overflow:hidden;border:0;width:100%;height:260px;margin-top:20px;background:#22315c}
+.contact-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.contact-list a{color:var(--hl)}
+footer{padding:26px 0;text-align:center;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="demo-bar">هذا نموذج تجريبي لمركز وهمي. تبغي موقع بحال هذا لمركزك؟ <a href="/business/">شوف الخدمات</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1d3b8f"/><path d="M8 27a12 12 0 0 1 24 0" stroke="#ffd84d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M6 30h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>مركز الأفق</a>
+    <nav><a href="#levels">المستويات</a><a href="#schedule">الجدول</a><a href="#prices">الأسعار</a><a href="#register">التسجيل</a></nav>
+    <a class="btn" href="#register">سجّل ابنك</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>دروس الدعم اللي <span class="mark">كتبان فالنقطة</span> من الدورة الأولى.</h1>
+      <p>أفواج صغيرة، أساتذة متخصصين، وتقرير شهري للوالدين. من الابتدائي حتى الباكالوريا.</p>
+      <div class="ctas"><a class="btn" href="#register">سجّل ابنك</a><a class="btn alt" href="#schedule">شوف الجدول</a></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>12</b><span>تلميذ كحد أقصى فالفوج</span></div>
+      <div class="fact"><b>9</b><span>أساتذة متخصصين</span></div>
+      <div class="fact"><b>4</b><span>مستويات دراسية</span></div>
+      <div class="fact"><b>حصة</b><span>تجريبية مجانية</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="levels">
+  <div class="wrap">
+    <h2>المستويات والمواد</h2>
+    <p class="lead">كل مستوى عندو أفواجه وأساتذته.</p>
+    <div class="levels">
+      <div class="lv"><h3>الابتدائي</h3><p>من الأول حتى السادس</p><ul><li>الرياضيات</li><li>الفرنسية</li><li>العربية</li></ul></div>
+      <div class="lv"><h3>الإعدادي</h3><p>الأولى، الثانية والثالثة</p><ul><li>الرياضيات</li><li>الفيزياء</li><li>الفرنسية</li><li>الإنجليزية</li></ul></div>
+      <div class="lv"><h3>الجذع المشترك</h3><p>علمي وأدبي</p><ul><li>الرياضيات</li><li>الفيزياء</li><li>علوم الحياة</li></ul></div>
+      <div class="lv"><h3>الباكالوريا</h3><p>الأولى والثانية</p><ul><li>الرياضيات</li><li>الفيزياء</li><li>الفلسفة</li><li>الفرنسية</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>جدول الحصص</h2>
+    <p class="lead">اختار المستوى باش تشوف الأوقات.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="tbl"><table><thead><tr><th>اليوم</th><th>الوقت</th><th>المادة</th><th>الأستاذ</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>الأسعار الشهرية</h2>
+    <p class="lead">بلا مصاريف تسجيل. الحصة الأولى مجانية.</p>
+    <div class="prices">
+      <div class="pr"><h3>مادة وحدة</h3><div class="amt">250 <small>درهم / شهر</small></div><ul><li>حصتين في الأسبوع</li><li>تمارين وتصحيح</li></ul></div>
+      <div class="pr feat"><h3>جوج مواد</h3><div class="amt">450 <small>درهم / شهر</small></div><ul><li>4 حصص في الأسبوع</li><li>تقرير شهري للوالدين</li><li>امتحانات تجريبية</li></ul></div>
+      <div class="pr"><h3>تحضير الباك</h3><div class="amt">700 <small>درهم / شهر</small></div><ul><li>3 مواد</li><li>ورشات المنهجية</li><li>امتحانات وطنية سابقة</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2>الأساتذة</h2>
+    <p class="lead">كل أستاذ متخصص فمادته، وكيعرف المقرر المغربي مزيان.</p>
+    <div class="teachers">
+      <div class="tc"><div class="av" style="background:#1d3b8f">س</div><div><b>ذ. سعيد</b><span>الرياضيات · 12 سنة تجربة</span></div></div>
+      <div class="tc"><div class="av" style="background:#0f7b6c">ن</div><div><b>ذة. نادية</b><span>الفيزياء والكيمياء</span></div></div>
+      <div class="tc"><div class="av" style="background:#b4531c">ي</div><div><b>ذ. يوسف</b><span>الفرنسية والإنجليزية</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reg" id="register">
+  <div class="wrap">
+    <div>
+      <h2>سجّل ابنك فحصة تجريبية</h2>
+      <p class="lead">عمّر المعلومات، والطلب يوصل للمركز مباشرة على واتساب. كنتصلو بيك فنفس النهار.</p>
+      <ul class="contact-list">
+        <li>📍 شارع الحسن الثاني، الطابق الأول (نموذج)</li>
+        <li>🕘 من الإثنين للسبت، 9:00 – 20:00</li>
+        <li>📞 <a href="/business/">رقم المركز هنا</a></li>
+      </ul>
+      <iframe class="map" title="مكان المركز على الخريطة" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-5.84%2C35.76%2C-5.79%2C35.79&amp;layer=mapnik"></iframe>
+    </div>
+    <form id="f" novalidate>
+      <label>اسم التلميذ<input name="name" autocomplete="off" required></label>
+      <label>المستوى<select name="level" required><option value="">اختار</option><option>الابتدائي</option><option>الإعدادي</option><option>الجذع المشترك</option><option>الباكالوريا</option></select></label>
+      <label>المادة<select name="subject" required><option value="">اختار</option><option>الرياضيات</option><option>الفيزياء</option><option>الفرنسية</option><option>الإنجليزية</option><option>العربية</option><option>علوم الحياة</option><option>الفلسفة</option></select></label>
+      <label>رقم الهاتف ديال الولي<input name="phone" type="tel" inputmode="tel" required></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">صيفط الطلب على واتساب</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© مركز الأفق للدعم المدرسي · نموذج من صنع <a href="/business/">أنس</a></footer>
+
+<script>
+var WA='212660067400';
+var data={
+ 'الابتدائي':[['الأربعاء','14:00 – 15:30','الرياضيات','ذ. سعيد'],['السبت','10:00 – 11:30','الفرنسية','ذ. يوسف'],['السبت','14:00 – 15:00','العربية','ذة. خديجة']],
+ 'الإعدادي':[['الثلاثاء','18:00 – 19:30','الرياضيات','ذ. سعيد'],['الخميس','18:00 – 19:30','الفيزياء','ذة. نادية'],['السبت','16:00 – 17:30','الإنجليزية','ذ. يوسف']],
+ 'الجذع المشترك':[['الإثنين','18:00 – 19:30','الرياضيات','ذ. سعيد'],['الأربعاء','18:00 – 19:30','علوم الحياة','ذ. كريم'],['الجمعة','18:00 – 19:30','الفيزياء','ذة. نادية']],
+ 'الباكالوريا':[['الإثنين','19:30 – 21:00','الرياضيات','ذ. سعيد'],['الثلاثاء','19:30 – 21:00','الفيزياء','ذة. نادية'],['الخميس','19:30 – 21:00','الفلسفة','ذ. هشام'],['الأحد','10:00 – 12:00','امتحان تجريبي','فريق المركز']]
+};
+var tabs=document.getElementById('tabs'),rows=document.getElementById('rows');
+function show(k){
+  [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.textContent===k)});
+  rows.innerHTML='';
+  data[k].forEach(function(r){var tr=document.createElement('tr');tr.innerHTML='<td>'+r[0]+'</td><td>'+r[1]+'</td><td><span class="sub">'+r[2]+'</span></td><td>'+r[3]+'</td>';rows.appendChild(tr)});
+}
+Object.keys(data).forEach(function(k,i){var b=document.createElement('button');b.type='button';b.role='tab';b.textContent=k;b.onclick=function(){show(k)};tabs.appendChild(b)});
+show('الإعدادي');
+
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,err=document.getElementById('err');
+  var miss=['name','level','subject','phone'].filter(function(n){return !f[n].value.trim()});
+  if(miss.length){err.textContent='عمّر جميع الخانات باش نقدرو نتصلو بيك.';f[miss[0]].focus();return}
+  err.textContent='';
+  var msg='تسجيل حصة تجريبية (نموذج)\nالتلميذ: '+f.name.value+'\nالمستوى: '+f.level.value+'\nالمادة: '+f.subject.value+'\nهاتف الولي: '+f.phone.value;
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+</script>
+</body>
+</html>
