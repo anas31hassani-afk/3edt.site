@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مواقع وتطبيقات وردّ آلي على واتساب للمحلات | أنس</title>
-<meta name="description" content="موقع لمحلك، تطبيق هاتف، ردّ آلي على واتساب، وريلز كل شهر. خدمة واحدة، شخص واحد تتعامل معه.">
+<meta name="description" content="شعار وهوية بصرية، موقع لمحلك، تطبيق هاتف، ردّ آلي على واتساب، وريلز كل شهر. خدمة واحدة، شخص واحد تتعامل معه.">
 <meta property="og:title" content="محلك على الإنترنت، يشتغل حتى وأنت مسكّر">
 <meta property="og:description" content="مواقع، تطبيقات، ردّ آلي على واتساب، وريلز شهرية للمحلات.">
 <meta property="og:image" content="https://3edt.site/og.png">
@@ -91,22 +91,34 @@ h2{font-size:clamp(28px,4.4vw,44px);line-height:1.3;margin-bottom:14px;text-wrap
 .replay{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .phone-cap{text-align:center;color:var(--mute);font-size:14px;margin-top:6px}
 
-/* services: rows, not cards */
-.svc{display:grid;grid-template-columns:220px 1fr auto;gap:12px 40px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
-.svc:first-of-type{border-top:1px solid var(--line)}
-.svc h3{font-size:22px;line-height:1.4}
-.svc p{margin:0;color:var(--mute);max-width:36em}
-.svc ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.svc ul li{font-size:14px;border:1px solid var(--line2);border-radius:999px;padding:3px 12px;color:var(--text)}
-.svc .from{text-align:end;white-space:nowrap}
-.svc .from small{display:block;color:var(--mute);font-size:13px}
-.svc .from b{font-size:24px}
-.svc .from span{display:block;color:var(--mute);font-size:13px}
-@media (max-width:760px){.svc{grid-template-columns:1fr}.svc .from{text-align:start}}
+
+/* services picker: one service on screen at a time */
+.pick{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+.pick-tabs{display:flex;flex-direction:column;gap:6px}
+.pick-tabs button{text-align:start;background:transparent;border:1px solid transparent;border-radius:14px;padding:12px 16px;font-size:17px;font-weight:600;color:var(--mute);cursor:pointer}
+.pick-tabs button:hover{color:var(--text)}
+.pick-tabs button[aria-selected="true"]{background:var(--s1);border-color:var(--line2);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+html[dir="rtl"] .pick-tabs button[aria-selected="true"]{box-shadow:inset -3px 0 0 var(--accent)}
+.pick-body{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px);min-height:290px}
+.pn p{margin:0;font-size:18px;max-width:38em}
+.pn ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.pn ul li{font-size:14px;border:1px solid var(--line2);border-radius:999px;padding:3px 12px}
+.pn-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.from small{display:block;color:var(--mute);font-size:13px}.from b{font-size:26px}.from span{display:block;color:var(--mute);font-size:13px}
+@media (max-width:820px){.pick{grid-template-columns:1fr;gap:14px}.pick-tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.pick-tabs::-webkit-scrollbar{display:none}.pick-tabs button{flex:none;font-size:15px;padding:8px 14px;border-color:var(--line)}.pick-tabs button[aria-selected="true"],html[dir="rtl"] .pick-tabs button[aria-selected="true"]{box-shadow:none;border-color:var(--accent)}}
+/* trust strip */
+.trust{padding:26px 0;border-top:1px solid var(--line)}
+.trust .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.trust span{color:var(--mute);font-size:15px}
+.trust img{width:46px;height:46px;border-radius:12px;object-fit:cover;filter:grayscale(1);opacity:.8}
 
 /* demos */
-.demos{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media (max-width:760px){.demos{grid-template-columns:1fr}}
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.shot-id{background:#1d3b8f;display:grid;place-items:center}
+.shot-id svg{width:110px}
+.shot-id .dots{position:absolute;bottom:18px;inset-inline-start:22px;display:flex;gap:8px}
+.shot-id .dots i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5)}
+@media (max-width:900px){.demos{grid-template-columns:1fr}}
 .demo{display:block;text-decoration:none;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--s1);transition:border-color .2s}
 .demo:hover{border-color:var(--accent)}
 .demo .shot{height:220px;position:relative;overflow:hidden}
@@ -170,8 +182,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);fo
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none}
 
-.wa-float{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.wa-float svg{width:30px;height:30px;fill:#fff}
 
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.msg{transition:none}.typing i{animation:none}}
 </style>
@@ -196,7 +206,7 @@ footer a{text-decoration:none}
   <div class="wrap">
     <div>
       <h1>محلّك على الإنترنت، يشتغل حتى وأنت مسكّر.</h1>
-      <p>موقع يلقاه الزبون في Google، تطبيق على هاتفه، ردّ آلي على واتساب يجاوب ويسجّل الطلبات، وريلز جديدة كل شهر. شخص واحد تتعامل معه في كل شيء.</p>
+      <p>شعار وهوية تبان بيها، موقع يلقاه الزبون في Google، تطبيق على هاتفه، ردّ آلي على واتساب يجاوب ويسجّل الطلبات، وريلز جديدة كل شهر. شخص واحد تتعامل معه في كل شيء.</p>
       <div class="ctas">
         <a class="btn main js-wa" href="#" data-msg="السلام عليكم، بغيت نشوف شنو يناسب المحل ديالي.">احجز مكالمة 15 دقيقة</a>
         <a class="btn ghost" href="#demos">شوف النماذج</a>
@@ -221,45 +231,46 @@ footer a{text-decoration:none}
   </div>
 </section>
 
+<section class="trust" aria-label="عملاء">
+  <div class="wrap"><span>علامات خدمت معاها فالمونتاج والمحتوى</span>
+    <img src="/clients/athar.jpg" alt="Athar" loading="lazy"><img src="/clients/kushk.jpg" alt="Kushk" loading="lazy"><img src="/clients/masarak.jpg" alt="مسارك" loading="lazy"><img src="/clients/onecore.jpg" alt="The One Core" loading="lazy"><img src="/clients/oneprint.jpg" alt="The One Print" loading="lazy">
+  </div>
+</section>
+
 <section class="sec" id="services">
   <div class="wrap">
-    <h2>أربع خدمات، خذ اللي يحتاجه محلك</h2>
-    <p class="sec-lead">كل خدمة تشتغل وحدها، ومع بعض تصير أقوى. الأسعار تقريبية، والسعر النهائي بعد ما نفهم المحل.</p>
+    <h2>شنو كيخص محلك؟</h2>
+    <p class="sec-lead">اختار خدمة وحدة وشوف شنو فيها وبشحال. الأسعار تقريبية، والسعر النهائي بعد ما نفهم المحل.</p>
 
-    <div class="svc">
-      <h3>موقع للمحل</h3>
-      <div>
+    <div class="pick">
+      <div class="pick-tabs" role="tablist" aria-label="الخدمات"><button type="button" role="tab" id="t0" aria-controls="pn0" aria-selected="true">شعار وهوية بصرية</button><button type="button" role="tab" id="t1" aria-controls="pn1" aria-selected="false">موقع للمحل</button><button type="button" role="tab" id="t2" aria-controls="pn2" aria-selected="false">تطبيق هاتف</button><button type="button" role="tab" id="t3" aria-controls="pn3" aria-selected="false">ردّ آلي على واتساب</button><button type="button" role="tab" id="t4" aria-controls="pn4" aria-selected="false">ريلز كل شهر</button></div>
+      <div class="pick-body">
+      <div class="pn" role="tabpanel" id="pn0" aria-labelledby="t0">
+        <p>شعار يتذكّره الزبون، وألوان وخطوط ثابتة فكل شيء: اللافتة، بطاقة الأعمال، المنيو، ومنشورات إنستغرام. وكنصاوب حتى التصاميم المنفردة: منشورات، منيو، فلايرات.</p>
+        <ul><li>شعار بـ3 اقتراحات</li><li>ألوان وخطوط</li><li>قوالب إنستغرام</li><li>ملفات للطباعة</li></ul>
+        <div class="pn-foot"><div class="from"><small>الشعار من</small><b>800 درهم</b><span>الهوية الكاملة من 2,500 درهم</span></div><a class="btn main js-wa" href="#" data-msg="السلام عليكم، مهتم بخدمة: شعار وهوية بصرية.">اطلب هاد الخدمة</a></div>
+      </div>
+      <div class="pn" role="tabpanel" id="pn1" aria-labelledby="t1" hidden>
         <p>صفحة سريعة على الهاتف فيها خدماتك وأسعارك وصورك، زر واتساب، ومكانك على الخريطة. تظهر للي يبحث عنك في Google.</p>
         <ul><li>دومين باسم المحل</li><li>عربي وفرنسي</li><li>جاهز للهاتف</li><li>نموذج حجز أو طلب</li></ul>
+        <div class="pn-foot"><div class="from"><small>يبدأ من</small><b>1,900 درهم</b><span>+ 150 درهم شهرياً للاستضافة والتعديلات</span></div><a class="btn main js-wa" href="#" data-msg="السلام عليكم، مهتم بخدمة: موقع للمحل.">اطلب هاد الخدمة</a></div>
       </div>
-      <div class="from"><small>يبدأ من</small><b>1,900 درهم</b><span>+ 150 درهم شهرياً للاستضافة والتعديلات</span></div>
-    </div>
-
-    <div class="svc">
-      <h3>تطبيق هاتف</h3>
-      <div>
+      <div class="pn" role="tabpanel" id="pn2" aria-labelledby="t2" hidden>
         <p>تطبيق يحمّله الزبون على هاتفه: يطلب، يحجز، ويتوصل بعروضك. نبدأ بتطبيق ويب يتثبت من المتصفح، ونطوّره لتطبيق في Google Play وApp Store إذا احتجت.</p>
         <ul><li>طلبات وسلة</li><li>حجز مواعيد</li><li>إشعارات العروض</li><li>Android وiPhone</li></ul>
+        <div class="pn-foot"><div class="from"><small>يبدأ من</small><b>6,500 درهم</b><span>رسوم المتاجر على حساب المحل</span></div><a class="btn main js-wa" href="#" data-msg="السلام عليكم، مهتم بخدمة: تطبيق هاتف.">اطلب هاد الخدمة</a></div>
       </div>
-      <div class="from"><small>يبدأ من</small><b>6,500 درهم</b><span>رسوم المتاجر على حساب المحل</span></div>
-    </div>
-
-    <div class="svc">
-      <h3>ردّ آلي على واتساب</h3>
-      <div>
+      <div class="pn" role="tabpanel" id="pn3" aria-labelledby="t3" hidden>
         <p>يجاوب على الأسئلة المتكررة، يعرض القائمة والأسعار، يسجّل الطلبات والحجوزات، ويرسل تذكير للزبون قبل موعده. وإذا السؤال صعب، يحوّله ليك.</p>
         <ul><li>يرد 24 ساعة</li><li>طلبات وحجوزات</li><li>تذكير بالمواعيد</li><li>بالدارجة والفرنسية</li></ul>
+        <div class="pn-foot"><div class="from"><small>يبدأ من</small><b>1,500 درهم</b><span>+ 250 درهم شهرياً</span></div><a class="btn main js-wa" href="#" data-msg="السلام عليكم، مهتم بخدمة: ردّ آلي على واتساب.">اطلب هاد الخدمة</a></div>
       </div>
-      <div class="from"><small>يبدأ من</small><b>1,500 درهم</b><span>+ 250 درهم شهرياً</span></div>
-    </div>
-
-    <div class="svc">
-      <h3>ريلز كل شهر</h3>
-      <div>
+      <div class="pn" role="tabpanel" id="pn4" aria-labelledby="t4" hidden>
         <p>تصوّر بهاتفك أو نعطيك أفكار التصوير، وأنا نمونتج ريلز جاهزة للنشر في إنستغرام وتيك توك، بنصوص متحركة وموسيقى وأسلوب ثابت لمحلك.</p>
         <ul><li>أفكار ونصوص</li><li>مونتاج احترافي</li><li>غلاف لكل ريل</li><li>جدول نشر</li></ul>
+        <div class="pn-foot"><div class="from"><small>8 ريلز</small><b>1,800 درهم</b><span>شهرياً</span></div><a class="btn main js-wa" href="#" data-msg="السلام عليكم، مهتم بخدمة: ريلز كل شهر.">اطلب هاد الخدمة</a></div>
       </div>
-      <div class="from"><small>8 ريلز</small><b>1,800 درهم</b><span>شهرياً</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -272,6 +283,10 @@ footer a{text-decoration:none}
       <a class="demo" href="/demo/markaz/">
         <div class="shot shot-markaz" aria-hidden="true"><i class="bar"></i><i class="t1"></i><i class="hl"></i><i class="t2"></i><div class="row"><i></i><i></i><i></i></div></div>
         <div class="body"><h3>مركز دعم دراسي</h3><p>المواد والمستويات، جدول الحصص، الأسعار، وتسجيل التلميذ يوصل مباشرة على واتساب.</p><span class="go">افتح النموذج</span></div>
+      </a>
+      <a class="demo" href="/demo/identity/">
+        <div class="shot shot-id" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 27a12 12 0 0 1 24 0" stroke="#ffd84d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M6 30h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><div class="dots"><i style="background:#0f1d40"></i><i style="background:#ffd84d"></i><i style="background:#f7f8fb"></i></div></div>
+        <div class="body"><h3>هوية بصرية كاملة</h3><p>الشعار ونسخه، الألوان، الخط، بطاقة الأعمال، منشورات إنستغرام واللافتة.</p><span class="go">افتح النموذج</span></div>
       </a>
       <a class="demo" href="/demo/restaurant/">
         <div class="shot shot-food" aria-hidden="true"><div class="ph"><i></i><i></i><i></i><i></i><b></b></div></div>
@@ -309,7 +324,7 @@ footer a{text-decoration:none}
         <a class="btn ghost js-wa" href="#" data-msg="السلام عليكم، مهتم بالباقة الكاملة.">اختر كامل</a>
       </article>
     </div>
-    <p class="fine">التطبيقات تتسعّر حسب الفكرة. ثمن الدومين ورسائل واتساب التسويقية على حساب المحل، ونشرحها لك قبل ما تبدأ.</p>
+    <p class="fine">الشعار والهوية البصرية يتزادو على أي باقة. التطبيقات تتسعّر حسب الفكرة. ثمن الدومين ورسائل واتساب التسويقية على حساب المحل، ونشرحها لك قبل ما تبدأ.</p>
   </div>
 </section>
 
@@ -350,7 +365,6 @@ footer a{text-decoration:none}
   <div class="wrap"><span>أنس · مونتاج، مواقع وتطبيقات</span><a href="/">الصفحة الرئيسية</a></div>
 </footer>
 
-<a class="wa-float js-wa" href="#" data-msg="السلام عليكم" aria-label="راسلني على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
 
 <script>
 var WA='212660067400';
@@ -358,6 +372,9 @@ document.querySelectorAll('.js-wa').forEach(function(a){
   a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'السلام عليكم');
   a.target='_blank';a.rel='noopener';
 });
+
+var tb=document.querySelectorAll('.pick-tabs button');
+tb.forEach(function(b){b.onclick=function(){tb.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}});
 
 /* scripted WhatsApp conversation */
 var script=[
