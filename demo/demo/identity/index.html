@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هوية بصرية: مركز الأفق | نموذج</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1d40;--blue:#1d3b8f;--hl:#ffd84d;--paper:#f7f8fb;--line:#dfe4ef;--mute:#5a6788;--font:"Readex Pro",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e9ecf3;color:var(--ink);font-family:var(--font);line-height:1.7}
+.demo-bar{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px}
+.demo-bar a{color:var(--hl)}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 20px 60px}
+header{margin-bottom:28px}
+header h1{font-size:clamp(28px,4vw,40px);margin:0}
+header p{margin:4px 0 0;color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.t{background:#fff;border-radius:18px;padding:24px;position:relative;overflow:hidden}
+.t h2{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 14px}
+.span2{grid-column:span 2}.span3{grid-column:span 3}.span4{grid-column:span 4}.span6{grid-column:span 6}
+@media(max-width:820px){.board{grid-template-columns:1fr 1fr}.span2,.span3,.span4,.span6{grid-column:span 2}}
+
+/* main logo tile */
+.hero-logo{background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;gap:22px;min-height:300px}
+.hero-logo svg{width:120px;height:120px}
+.hero-logo b{font-size:clamp(40px,6vw,64px);line-height:1.1;display:block}
+.hero-logo span{font-size:18px;opacity:.85;font-weight:300}
+.hero-logo h2{position:absolute;top:24px;inset-inline-start:24px;color:rgba(255,255,255,.7)}
+
+.variants{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.var{border-radius:12px;display:grid;place-items:center;aspect-ratio:1}
+.var svg{width:56%}
+
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw div{border-radius:12px;aspect-ratio:1/1.15;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;font-size:12.5px}
+.sw b{font-size:14px}
+
+.type .big{font-size:64px;font-weight:700;line-height:1}
+.type p{margin:10px 0 0;font-size:15px;color:var(--mute)}
+.type .row{display:flex;gap:18px;margin-top:12px;font-size:20px}
+
+/* mockups */
+.card-mock{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:6px}
+.bc{width:250px;height:150px;border-radius:10px;box-shadow:0 12px 30px rgba(15,29,64,.18);padding:18px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px}
+.bc.front{background:var(--blue);color:#fff;align-items:center;justify-content:center;gap:8px}
+.bc.front svg{width:48px;height:48px}
+.bc.back{background:#fff;color:var(--ink)}
+.bc.back b{font-size:15px}
+.bc.back .mk{display:inline;background:linear-gradient(transparent 55%,var(--hl) 55%)}
+
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.post{aspect-ratio:1;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.post.a{background:var(--hl);color:var(--ink)}
+.post.b{background:var(--ink);color:#fff}
+.post small{font-size:11px;opacity:.8}
+.post b{font-size:20px;line-height:1.3}
+.post .mk{background:linear-gradient(transparent 55%,var(--hl) 55%);color:var(--ink);padding:0 3px}
+
+.sign{background:#3a4255;padding:30px 20px 0;display:flex;flex-direction:column;align-items:center;min-height:240px}
+.sign .board-s{background:var(--blue);color:#fff;border-radius:10px;padding:14px 26px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.sign .board-s svg{width:44px;height:44px}
+.sign .board-s b{font-size:24px}
+.sign .wall{flex:1;width:100%;margin-top:22px;background:repeating-linear-gradient(90deg,#4a5368 0 60px,#434b5f 60px 62px);border-radius:8px 8px 0 0;display:flex;align-items:flex-end;justify-content:center}
+.sign .door{width:90px;height:110px;background:#232937;border-radius:6px 6px 0 0}
+.sign h2{color:rgba(255,255,255,.7);position:absolute;top:20px;inset-inline-start:24px}
+
+.rules ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.rules li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--hl);border-radius:2px;margin-inline-end:10px}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:30px}
+footer a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="demo-bar">نموذج هوية بصرية لمركز وهمي. بغيتي هوية لمحلك؟ <a href="/business/#services">شوف الخدمات</a></div>
+<div class="wrap">
+  <header><h1>مركز الأفق: الهوية البصرية</h1><p>الفكرة: أفق يطلع فوق خط الكتابة، وتسطير أصفر بحال قلم التحديد اللي كيستعملو التلاميذ.</p></header>
+
+  <div class="board">
+    <section class="t span4 hero-logo">
+      <h2>الشعار الرئيسي</h2>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 27a12 12 0 0 1 24 0" stroke="#ffd84d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M6 30h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <div><b>مركز الأفق</b><span>للدعم المدرسي والتوجيه</span></div>
+    </section>
+
+    <section class="t span2">
+      <h2>نسخ الشعار</h2>
+      <div class="variants">
+        <div class="var" style="background:var(--blue)"><svg viewBox="0 0 40 40"><path d="M8 27a12 12 0 0 1 24 0" stroke="#ffd84d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M6 30h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div class="var" style="background:var(--paper)"><svg viewBox="0 0 40 40"><path d="M8 27a12 12 0 0 1 24 0" stroke="#1d3b8f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M6 30h28" stroke="#0f1d40" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <div class="var" style="background:var(--hl)"><svg viewBox="0 0 40 40"><path d="M8 27a12 12 0 0 1 24 0" stroke="#0f1d40" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M6 30h28" stroke="#0f1d40" stroke-width="3" stroke-linecap="round"/></svg></div>
+      </div>
+      <p style="font-size:13.5px;color:var(--mute);margin:12px 0 0">أيقونة التطبيق، صورة البروفايل، والختم على الأوراق.</p>
+    </section>
+
+    <section class="t span3">
+      <h2>الألوان</h2>
+      <div class="sw">
+        <div style="background:#1d3b8f;color:#fff"><b>أزرق الأفق</b>#1D3B8F</div>
+        <div style="background:#0f1d40;color:#fff"><b>حبر</b>#0F1D40</div>
+        <div style="background:#ffd84d"><b>قلم التحديد</b>#FFD84D</div>
+        <div style="background:#f7f8fb;box-shadow:inset 0 0 0 1px var(--line)"><b>ورق</b>#F7F8FB</div>
+      </div>
+    </section>
+
+    <section class="t span3 type">
+      <h2>الخط</h2>
+      <div class="big">أب ت</div>
+      <div class="row"><span style="font-weight:300">رفيع</span><span style="font-weight:400">عادي</span><span style="font-weight:600">متوسط</span><span style="font-weight:700">عريض</span></div>
+      <p>Readex Pro: خط واضح بالعربية والفرنسية، مقروء على الهاتف وعلى اللافتات.</p>
+    </section>
+
+    <section class="t span3">
+      <h2>بطاقة الأعمال</h2>
+      <div class="card-mock">
+        <div class="bc front"><svg viewBox="0 0 40 40"><path d="M8 27a12 12 0 0 1 24 0" stroke="#ffd84d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M6 30h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b style="font-size:16px">مركز الأفق</b></div>
+        <div class="bc back"><div><b>ذ. سعيد</b><br><span class="mk">مدير المركز</span></div><div>شارع الحسن الثاني، الطابق الأول<br>واتساب: 06 00 00 00 00</div></div>
+      </div>
+    </section>
+
+    <section class="t span3">
+      <h2>منشورات إنستغرام</h2>
+      <div class="ig">
+        <div class="post a"><small>التسجيلات مفتوحة</small><b>الدخول المدرسي<br>حصة أولى مجانية</b><small>مركز الأفق</small></div>
+        <div class="post b"><small>نصيحة الأسبوع</small><b>راجع <span class="mk">25 دقيقة</span><br>ورتاح 5</b><small>مركز الأفق</small></div>
+      </div>
+    </section>
+
+    <section class="t span4 sign">
+      <h2>اللافتة</h2>
+      <div class="board-s"><svg viewBox="0 0 40 40"><path d="M8 27a12 12 0 0 1 24 0" stroke="#ffd84d" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M6 30h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b>مركز الأفق</b></div>
+      <div class="wall"><div class="door"></div></div>
+    </section>
+
+    <section class="t span2 rules">
+      <h2>قواعد الاستعمال</h2>
+      <ul>
+        <li>الأصفر للتسطير فقط، ماشي للنصوص.</li>
+        <li>مسافة حول الشعار قد الأيقونة.</li>
+        <li>على الصور، الشعار الأبيض فقط.</li>
+        <li>عنوان واحد عريض فكل منشور.</li>
+      </ul>
+    </section>
+  </div>
+  <footer>نموذج من صنع <a href="/business/">أنس</a>. الملفات النهائية كتسلّم بصيغ SVG وPNG وPDF مع دليل الاستعمال.</footer>
+</div>
+</body>
+</html>
